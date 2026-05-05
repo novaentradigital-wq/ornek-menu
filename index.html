@@ -128,10 +128,9 @@
   /* ---------- STICKY NAV ---------- */
   .nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(246,241,232,.92);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
+    background:rgba(246,241,232,.97);
     border-bottom:1px solid var(--line);
+    will-change:transform;
   }
   .nav-inner{
     max-width:760px;margin:0 auto;
@@ -733,16 +732,23 @@
   // Active nav highlighting
   const sections = document.querySelectorAll('main .category');
   const navLinks = document.querySelectorAll('.nav a');
+  const navInner = document.querySelector('.nav-inner');
+  let lastActiveId = null;
   const navObs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
-      if(e.isIntersecting){
-        const id = e.target.id;
-        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+id));
-        // Auto-scroll the nav so the active chip stays visible
-        const active = document.querySelector('.nav a.active');
-        if(active){
-          active.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
-        }
+      if(!e.isIntersecting) return;
+      const id = e.target.id;
+      if(id === lastActiveId) return;
+      lastActiveId = id;
+      let active = null;
+      navLinks.forEach(a=>{
+        const on = a.getAttribute('href') === '#'+id;
+        a.classList.toggle('active', on);
+        if(on) active = a;
+      });
+      if(active && navInner){
+        const target = active.offsetLeft - (navInner.clientWidth - active.offsetWidth)/2;
+        navInner.scrollTo({left:target, behavior:'smooth'});
       }
     });
   },{rootMargin:'-45% 0px -50% 0px'});
