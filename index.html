@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a1a1a" />
+<title>Lezzet Durağı · Dijital Menü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E8;
+    --bg-soft:#EFE7D8;
+    --ink:#1B1B19;
+    --ink-soft:#5C5A53;
+    --muted:#8A857B;
+    --line:rgba(27,27,25,.10);
+    --accent:#7A3B1F;
+    --accent-soft:#B8693C;
+    --gold:#A8843D;
+    --card:#FFFDF8;
+    --shadow:0 12px 40px -18px rgba(40,28,12,.28);
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;scroll-padding-top:74px;}
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:88vh;
+    min-height:560px;
+    max-height:760px;
+    width:100%;
+    overflow:hidden;
+    color:#fff;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background:url('ana-yemekler/izgara-et.jpg') center/cover no-repeat;
+    transform:scale(1.05);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.15) 35%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.85) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    height:100%;
+    padding:32px 28px 56px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    max-width:760px;margin:0 auto;
+  }
+  .hero-top{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    font-weight:500;
+    opacity:.92;
+  }
+  .badge{
+    border:1px solid rgba(255,255,255,.45);
+    padding:7px 13px;
+    border-radius:100px;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    background:rgba(255,255,255,.06);
+  }
+  .hero-bottom h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(54px, 13vw, 92px);
+    line-height:.95;
+    letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .hero-bottom h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:#E9C788;
+  }
+  .hero-tagline{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(17px,4.5vw,22px);
+    font-weight:400;
+    max-width:440px;
+    opacity:.94;
+    margin-bottom:28px;
+    line-height:1.4;
+  }
+  .hero-divider{
+    display:flex;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    opacity:.85;
+  }
+  .hero-divider span{flex:1;height:1px;background:rgba(255,255,255,.4);}
+  .scroll-cue{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    z-index:2;
+    font-size:10px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-cue::after{
+    content:"";width:1px;height:32px;background:rgba(255,255,255,.6);
+    animation:cue 2s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;}50%{transform:scaleY(1);}}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,241,232,.92);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:760px;margin:0 auto;
+    display:flex;gap:6px;
+    overflow-x:auto;
+    padding:14px 20px;
+    scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .nav a{
+    flex-shrink:0;
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.04em;
+    padding:9px 16px;
+    border-radius:100px;
+    border:1px solid transparent;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .nav a:hover, .nav a.active{
+    color:var(--ink);
+    background:var(--card);
+    border-color:var(--line);
+  }
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:760px;margin:0 auto;padding:0 22px 80px;}
+
+  .category{padding:64px 0 24px;}
+  .category-header{
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .kicker{
+    font-size:11px;
+    letter-spacing:.4em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:12px;
+    display:inline-flex;align-items:center;gap:14px;
+  }
+  .kicker::before, .kicker::after{
+    content:"";width:24px;height:1px;background:var(--accent);opacity:.6;
+  }
+  .category-title{
+    font-family:var(--serif);
+    font-size:clamp(40px, 9vw, 56px);
+    font-weight:500;
+    letter-spacing:-.015em;
+    line-height:1;
+    margin-bottom:14px;
+  }
+  .category-title em{font-style:italic;color:var(--accent);font-weight:400;}
+  .category-sub{
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:17px;
+    max-width:420px;margin:0 auto;
+  }
+
+  /* ---------- DEFAULT CARD GRID ---------- */
+  .grid{display:grid;gap:22px;grid-template-columns:1fr;}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:26px;}}
+
+  .card{
+    background:var(--card);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform .35s ease, box-shadow .35s ease;
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 50px -20px rgba(40,28,12,.35);}
+  .card-img{
+    aspect-ratio:4/3;
+    width:100%;
+    background:var(--bg-soft) center/cover no-repeat;
+    position:relative;
+    overflow:hidden;
+  }
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+  .card:hover .card-img img{transform:scale(1.06);}
+  .card-body{
+    padding:20px 22px 22px;
+    display:flex;flex-direction:column;
+    flex:1;
+  }
+  .card-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    margin-bottom:8px;
+  }
+  .card-title{
+    font-family:var(--serif);
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.15;
+  }
+  .price{
+    font-family:var(--serif);
+    font-size:20px;
+    font-weight:600;
+    color:var(--accent);
+    white-space:nowrap;
+    letter-spacing:-.01em;
+  }
+  .price::after{content:" ₺";font-size:14px;color:var(--accent-soft);font-weight:500;}
+  .card-desc{
+    color:var(--ink-soft);
+    font-size:14px;
+    line-height:1.55;
+    flex:1;
+  }
+  .tag{
+    position:absolute;top:14px;left:14px;
+    background:rgba(255,253,248,.94);
+    color:var(--accent);
+    font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:6px 11px;border-radius:100px;
+    backdrop-filter:blur(6px);
+  }
+
+  /* ---------- ANA YEMEKLER (Featured large) ---------- */
+  .featured-grid{display:grid;gap:24px;grid-template-columns:1fr;}
+  .featured-card{
+    background:var(--card);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr;
+    transition:transform .35s ease;
+  }
+  .featured-card:hover{transform:translateY(-3px);}
+  .featured-card .card-img{aspect-ratio:16/10;}
+  .featured-card .card-body{padding:24px 26px 28px;}
+  .featured-card .card-title{font-size:28px;}
+  .featured-card .price{font-size:22px;}
+  .featured-card .card-desc{font-size:14.5px;}
+  @media(min-width:640px){
+    .featured-card{grid-template-columns:1.05fr 1fr;}
+    .featured-card .card-img{aspect-ratio:auto;height:100%;min-height:260px;}
+    .featured-card.reverse{grid-template-columns:1fr 1.05fr;}
+    .featured-card.reverse .card-img{order:2;}
+  }
+
+  /* ---------- İÇECEKLER (Compact list) ---------- */
+  .drinks-list{
+    background:var(--card);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .drink-row{
+    display:grid;
+    grid-template-columns:88px 1fr auto;
+    gap:18px;align-items:center;
+    padding:16px 20px;
+    border-bottom:1px solid var(--line);
+    transition:background .25s ease;
+  }
+  .drink-row:last-child{border-bottom:none;}
+  .drink-row:hover{background:var(--bg-soft);}
+  .drink-img{
+    width:88px;height:88px;
+    border-radius:12px;
+    background:var(--bg-soft) center/cover no-repeat;
+    flex-shrink:0;
+  }
+  .drink-info h3{
+    font-family:var(--serif);
+    font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.2;
+    margin-bottom:4px;
+  }
+  .drink-info p{
+    color:var(--ink-soft);font-size:13px;line-height:1.4;
+  }
+  .drink-row .price{font-size:19px;}
+
+  /* ---------- DIVIDER ORNAMENT ---------- */
+  .ornament{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    padding:48px 0 8px;
+    color:var(--gold);
+  }
+  .ornament span{height:1px;width:60px;background:var(--gold);opacity:.4;}
+  .ornament svg{opacity:.7;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:64px 24px 56px;
+    background:var(--ink);
+    color:#E9E4D8;
+    margin-top:60px;
+  }
+  footer h3{
+    font-family:var(--serif);
+    font-size:36px;font-weight:500;
+    margin-bottom:12px;
+    letter-spacing:-.01em;
+  }
+  footer h3 em{color:#E9C788;font-style:italic;}
+  footer p{
+    font-family:var(--serif);
+    font-style:italic;
+    color:rgba(233,228,216,.7);
+    font-size:16px;
+    margin-bottom:32px;
+  }
+  .foot-info{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:28px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(233,228,216,.6);
+    padding-top:28px;border-top:1px solid rgba(255,255,255,.1);
+    max-width:520px;margin:0 auto;
+  }
+  .foot-info span strong{display:block;color:#E9C788;font-weight:500;margin-bottom:4px;letter-spacing:.1em;}
+
+  /* ---------- ANIMATIONS ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- =========== HERO =========== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-top">
+      <span>Est. 2018</span>
+      <span class="badge">Dijital Menü</span>
+    </div>
+    <div class="hero-bottom">
+      <h1>Lezzet<br><em>Durağı</em></h1>
+      <p class="hero-tagline">Geleneğin sıcaklığı, modernin zarafetiyle buluştuğu masada — her tabakta bir hikâye.</p>
+      <div class="hero-divider"><span></span>Hoş Geldiniz<span></span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Menü</div>
+</section>
+
+<!-- =========== NAV =========== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#baslangiclar" class="active">Başlangıçlar</a>
+    <a href="#ana-yemekler">Ana Yemekler</a>
+    <a href="#kahvalti">Kahvaltı</a>
+    <a href="#tatlilar">Tatlılar</a>
+    <a href="#icecekler">İçecekler</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- =========== BAŞLANGIÇLAR =========== -->
+<section id="baslangiclar" class="category">
+  <div class="category-header reveal">
+    <div class="kicker">Aperitifler</div>
+    <h2 class="category-title">Başlan<em>gıçlar</em></h2>
+    <p class="category-sub">Sofranın ilk dokunuşu — hafif, paylaşılan, davetkâr.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/mercimek-corbasi.jpg" alt="Mercimek Çorbası" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Mercimek Çorbası</h3><span class="price">95</span></div>
+        <p class="card-desc">Kıyılmış sarı mercimek, tereyağında nane ve kızarmış ekmek dilimleriyle servis edilir.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/ezme.jpg" alt="Acılı Ezme" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Acılı Ezme</h3><span class="price">85</span></div>
+        <p class="card-desc">Domates, biber ve nar ekşisi ile elde dövülmüş, bol maydanozlu klasik mezemiz.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/sezar-salata.jpg" alt="Sezar Salata" loading="lazy"><span class="tag">Şefin Önerisi</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Sezar Salata</h3><span class="price">175</span></div>
+        <p class="card-desc">Marul, ızgara tavuk, parmesan, çıtır kruton ve özel sezar sosumuzla taze bir uyum.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/sigara-boregi.jpg" alt="Sigara Böreği" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Sigara Böreği</h3><span class="price">115</span></div>
+        <p class="card-desc">İnce yufka içine bol beyaz peynir ve maydanoz; altın sarısı kıvamında kızartılır.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/patates-kizartmasi.jpg" alt="Patates Kızartması" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Patates Kızartması</h3><span class="price">95</span></div>
+        <p class="card-desc">Kalın kesim, dışı çıtır içi yumuşak; deniz tuzu ve taze kekik dokunuşuyla.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="baslangiclar/sogan-halkasi.jpg" alt="Soğan Halkası" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Soğan Halkası</h3><span class="price">90</span></div>
+        <p class="card-desc">Çıtır galeta unu kaplamasıyla, ev yapımı barbekü sos eşliğinde.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <span></span>
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="2"/></svg>
+  <span></span>
+</div>
+
+<!-- =========== ANA YEMEKLER =========== -->
+<section id="ana-yemekler" class="category">
+  <div class="category-header reveal">
+    <div class="kicker">İmza Lezzetler</div>
+    <h2 class="category-title">Ana <em>Yemekler</em></h2>
+    <p class="category-sub">Doyurucu, gurur veren, özenle hazırlanmış başyapıtlarımız.</p>
+  </div>
+
+  <div class="featured-grid">
+    <article class="featured-card reveal">
+      <div class="card-img"><img src="ana-yemekler/izgara-et.jpg" alt="Izgara Antrikot" loading="lazy"><span class="tag">İmza Tabak</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Izgara Antrikot</h3><span class="price">595</span></div>
+        <p class="card-desc">21 gün dinlendirilmiş dana antrikot, kömür ateşinde mükemmel pişirilir; kekikli tereyağı, közlenmiş sebzeler ve patates püresi eşliğinde sunulur.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reverse reveal">
+      <div class="card-img"><img src="ana-yemekler/kofte.jpg" alt="Izgara Köfte" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Izgara Köfte</h3><span class="price">285</span></div>
+        <p class="card-desc">Elde yoğrulmuş özel harç, baharat dengesinde pişirilir. Pilav, közlenmiş biber-domates ve közlenmiş soğan ile.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reveal">
+      <div class="card-img"><img src="ana-yemekler/izgara-tavuk.jpg" alt="Izgara Tavuk" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Izgara Tavuk</h3><span class="price">245</span></div>
+        <p class="card-desc">Ev usulü baharatlarla marine edilmiş tavuk göğsü, taze yeşillikler ve limon dilimleriyle servis edilir.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reverse reveal">
+      <div class="card-img"><img src="ana-yemekler/tavuk-sinitzel.jpg" alt="Tavuk Şinitzel" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Tavuk Şinitzel</h3><span class="price">235</span></div>
+        <p class="card-desc">İnce dövülmüş tavuk filetosu, çıtır galeta tabanı; patates kızartması ve limon dilimi ile.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reveal">
+      <div class="card-img"><img src="ana-yemekler/burger-menu.jpg" alt="Smash Burger Menü" loading="lazy"><span class="tag">Favori</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Smash Burger Menü</h3><span class="price">295</span></div>
+        <p class="card-desc">180 gr dana köftesi, çedar peyniri, karamelize soğan ve özel burger sosu; brioche ekmek arasında patates ve içecek eşliğinde.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reverse reveal">
+      <div class="card-img"><img src="ana-yemekler/pizza.jpg" alt="Margherita Pizza" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Margherita Pizza</h3><span class="price">265</span></div>
+        <p class="card-desc">İnce hamur, ev yapımı domates sosu, taze mozzarella ve fesleğen yaprakları. Sade ve mükemmel.</p>
+      </div>
+    </article>
+
+    <article class="featured-card reveal">
+      <div class="card-img"><img src="ana-yemekler/makarna.jpg" alt="Kremalı Mantarlı Makarna" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Kremalı Mantarlı Makarna</h3><span class="price">215</span></div>
+        <p class="card-desc">Al dente fettuccine, sote mantar, parmesan ve taze kekikle hazırlanan ipeksi krem sos.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <span></span>
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="2"/></svg>
+  <span></span>
+</div>
+
+<!-- =========== KAHVALTI =========== -->
+<section id="kahvalti" class="category">
+  <div class="category-header reveal">
+    <div class="kicker">Güne Başlangıç</div>
+    <h2 class="category-title">Kah<em>valtı</em></h2>
+    <p class="category-sub">Sabahın bereketi — taze, sıcak ve ev sıcaklığında.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal" style="grid-column:1/-1;">
+      <div class="card-img" style="aspect-ratio:16/9;"><img src="kahvalti/serpme-kahvalti.jpg" alt="Serpme Kahvaltı" loading="lazy"><span class="tag">İki Kişilik</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Serpme Kahvaltı</h3><span class="price">450</span></div>
+        <p class="card-desc">Köy peynirleri, ev reçelleri, zeytin çeşitleri, sucuklu yumurta, taze sebzeler, bal-kaymak ve sıcacık ekmek — sofrayı dolduran zenginlik.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="kahvalti/sucuklu-yumurta.jpg" alt="Sucuklu Yumurta" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Sucuklu Yumurta</h3><span class="price">155</span></div>
+        <p class="card-desc">Bakır sahanda, gerçek dana sucuk ve taze yumurta — geleneksel lezzet.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="kahvalti/menemen.jpg" alt="Menemen" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Menemen</h3><span class="price">145</span></div>
+        <p class="card-desc">Olgun domates, sivri biber ve yumurta; taze kekikle, bakır tavada hazırlanır.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="kahvalti/omlet.jpg" alt="Sebzeli Omlet" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Sebzeli Omlet</h3><span class="price">125</span></div>
+        <p class="card-desc">Mevsim sebzeleri ve kaşar peyniri ile tereyağında pişirilen kabarık omlet.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="kahvalti/kasarli-tost.jpg" alt="Kaşarlı Tost" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Kaşarlı Tost</h3><span class="price">95</span></div>
+        <p class="card-desc">Bol kaşar, çıtır kabuk; taze domates ve salatalık dilimleri eşliğinde.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="kahvalti/pankek.jpg" alt="Pankek" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Pankek</h3><span class="price">135</span></div>
+        <p class="card-desc">Kabarık ev yapımı pankekler, akçaağaç şurubu, taze meyveler ve pudra şekeriyle.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <span></span>
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="2"/></svg>
+  <span></span>
+</div>
+
+<!-- =========== TATLILAR =========== -->
+<section id="tatlilar" class="category">
+  <div class="category-header reveal">
+    <div class="kicker">Tatlı Final</div>
+    <h2 class="category-title">Tat<em>lılar</em></h2>
+    <p class="category-sub">Yemeğin en güzel sonu — küçük bir mutluluk her kaşıkta.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card reveal">
+      <div class="card-img"><img src="tatlilar/san-sebastian-cheesecake.jpg" alt="San Sebastian Cheesecake" loading="lazy"><span class="tag">Yeni</span></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">San Sebastian</h3><span class="price">155</span></div>
+        <p class="card-desc">Yüzeyi karamelize, içi ipeksi yumuşak; ev yapımı klasik İspanyol tarifinde.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="tatlilar/cikolatali-sufle.jpg" alt="Çikolatalı Sufle" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Çikolatalı Sufle</h3><span class="price">145</span></div>
+        <p class="card-desc">İçinden akan sıcak bitter çikolata, vanilyalı dondurma topu eşliğinde.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="tatlilar/baklava.jpg" alt="Antep Fıstıklı Baklava" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Antep Fıstıklı Baklava</h3><span class="price">175</span></div>
+        <p class="card-desc">El açması yufka, bol Antep fıstığı; tereyağı ve şerbet dengesinde geleneksel lezzet.</p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-img"><img src="tatlilar/waffle.jpg" alt="Meyveli Waffle" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Meyveli Waffle</h3><span class="price">165</span></div>
+        <p class="card-desc">Çıtır waffle, taze mevsim meyveleri, sütlü-bitter çikolata sosu ve dondurma topu.</p>
+      </div>
+    </article>
+
+    <article class="card reveal" style="grid-column:1/-1;">
+      <div class="card-img" style="aspect-ratio:16/9;"><img src="tatlilar/dondurma.jpg" alt="Dondurma Tabağı" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-head"><h3 class="card-title">Dondurma Tabağı</h3><span class="price">125</span></div>
+        <p class="card-desc">Üç top dondurma — vanilya, çikolata, fıstık. Çıtır külah, taze meyveler ve karamel sos eşliğinde.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="ornament" aria-hidden="true">
+  <span></span>
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><circle cx="7" cy="7" r="2"/></svg>
+  <span></span>
+</div>
+
+<!-- =========== İÇECEKLER =========== -->
+<section id="icecekler" class="category">
+  <div class="category-header reveal">
+    <div class="kicker">Eşlikçiler</div>
+    <h2 class="category-title">İçe<em>cekler</em></h2>
+    <p class="category-sub">Yemeğinizi tamamlayan ferahlatıcı seçimler.</p>
+  </div>
+
+  <div class="drinks-list reveal">
+    <div class="drink-row">
+      <div class="drink-img" style="background-image:url('icecekler/turk-kahvesi.jpg');"></div>
+      <div class="drink-info">
+        <h3>Türk Kahvesi</h3>
+        <p>Bakır cezvede, lokum ve su eşliğinde · Sade · Az/Orta/Çok Şekerli</p>
+      </div>
+      <span class="price">65</span>
+    </div>
+
+    <div class="drink-row">
+      <div class="drink-img" style="background-image:url('icecekler/soguk-kahve.jpg');"></div>
+      <div class="drink-info">
+        <h3>Soğuk Kahve</h3>
+        <p>Espresso bazlı, soğuk süt ve buz · Vanilya & karamel seçenekleri</p>
+      </div>
+      <span class="price">95</span>
+    </div>
+
+    <div class="drink-row">
+      <div class="drink-img" style="background-image:url('icecekler/limonata.jpg');"></div>
+      <div class="drink-info">
+        <h3>Ev Yapımı Limonata</h3>
+        <p>Taze sıkılmış limon, nane ve doğal şeker · Buzlu</p>
+      </div>
+      <span class="price">75</span>
+    </div>
+
+    <div class="drink-row">
+      <div class="drink-img" style="background-image:url('icecekler/portakal-suyu.jpg');"></div>
+      <div class="drink-info">
+        <h3>Taze Sıkılmış Portakal Suyu</h3>
+        <p>%100 portakal · Ek katkı yok · Anında servis</p>
+      </div>
+      <span class="price">85</span>
+    </div>
+
+    <div class="drink-row">
+      <div class="drink-img" style="background-image:url('icecekler/kola-fanta-sprite.jpg');"></div>
+      <div class="drink-info">
+        <h3>Gazlı İçecekler</h3>
+        <p>Kola · Fanta · Sprite · Soda · 330 ml kutu</p>
+      </div>
+      <span class="price">55</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =========== FOOTER =========== -->
+<footer>
+  <h3>Afiyet <em>olsun</em></h3>
+  <p>Bizi tercih ettiğiniz için teşekkür ederiz.</p>
+  <div class="foot-info">
+    <span><strong>Çalışma Saatleri</strong>08:00 — 23:30</span>
+    <span><strong>Rezervasyon</strong>0 (212) 000 00 00</span>
+    <span><strong>Adres</strong>Bağdat Cad. No: 42</span>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('main .category');
+  const navLinks = document.querySelectorAll('.nav a');
+  const navObs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+        // Auto-scroll the nav so the active chip stays visible
+        const active = document.querySelector('.nav a.active');
+        if(active){
+          active.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+        }
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>navObs.observe(s));
+</script>
+</body>
+</html>
